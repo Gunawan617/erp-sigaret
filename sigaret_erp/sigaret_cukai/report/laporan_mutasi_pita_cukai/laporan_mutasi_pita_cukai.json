@@ -1,0 +1,15 @@
+{
+ "add_total_row": 1,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Sigaret Cukai",
+ "name": "Laporan Mutasi Pita Cukai",
+ "ref_doctype": "Mutasi Pita Cukai",
+ "report_name": "Laporan Mutasi Pita Cukai",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Sigaret Admin"},
+  {"role": "Sigaret Cukai"}
+ ]
+}

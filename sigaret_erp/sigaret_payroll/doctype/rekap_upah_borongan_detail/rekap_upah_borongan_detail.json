@@ -1,0 +1,38 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Rekap Upah Borongan Detail",
+ "owner": "Administrator",
+ "field_order": [
+  "employee",
+  "nama_karyawan",
+  "total_qty",
+  "total_reject",
+  "upah_borongan",
+  "premi_hadir",
+  "tunjangan_lain",
+  "potongan_kasbon",
+  "kasbon_ref",
+  "potongan_lain",
+  "total_diterima",
+  "additional_salary_ref"
+ ],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Karyawan", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_karyawan", "fieldtype": "Data", "label": "Nama", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "total_qty", "fieldtype": "Float", "label": "Total Qty", "read_only": 1},
+  {"fieldname": "total_reject", "fieldtype": "Float", "label": "Total Reject", "read_only": 1},
+  {"fieldname": "upah_borongan", "fieldtype": "Currency", "label": "Upah Borongan", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "premi_hadir", "fieldtype": "Currency", "label": "Premi Hadir", "default": "0"},
+  {"fieldname": "tunjangan_lain", "fieldtype": "Currency", "label": "Tunjangan", "default": "0"},
+  {"fieldname": "potongan_kasbon", "fieldtype": "Currency", "label": "Pot. Kasbon", "default": "0"},
+  {"fieldname": "kasbon_ref", "fieldtype": "Link", "label": "Ref. Kasbon", "options": "Kasbon Pekerja"},
+  {"fieldname": "potongan_lain", "fieldtype": "Currency", "label": "Potongan Lain", "default": "0"},
+  {"fieldname": "total_diterima", "fieldtype": "Currency", "label": "Total Diterima", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "additional_salary_ref", "fieldtype": "Link", "label": "Additional Salary", "options": "Additional Salary", "read_only": 1}
+ ],
+ "permissions": []
+}

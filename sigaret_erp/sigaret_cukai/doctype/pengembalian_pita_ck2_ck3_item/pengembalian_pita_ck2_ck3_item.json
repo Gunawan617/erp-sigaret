@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Cukai",
+ "name": "Pengembalian Pita CK2 CK3 Item",
+ "owner": "Administrator",
+ "field_order": ["stok_pita_cukai", "qty_keping", "qty_lembar", "nilai_pengembalian", "alasan"],
+ "fields": [
+  {"fieldname": "stok_pita_cukai", "fieldtype": "Link", "label": "Stok Pita Cukai", "options": "Stok Pita Cukai", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_keping", "fieldtype": "Float", "label": "Qty Keping", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_lembar", "fieldtype": "Float", "label": "Qty Lembar", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "nilai_pengembalian", "fieldtype": "Currency", "label": "Nilai Cukai (Rp)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "alasan", "fieldtype": "Select", "label": "Alasan", "options": "Rusak Saat Produksi\nTidak Terpakai\nPerubahan Tarif/HJE\nSalah Cetak", "default": "Rusak Saat Produksi"}
+ ],
+ "permissions": []
+}

@@ -1,0 +1,9 @@
+{
+ "doc_type": "Laporan Produksi CK4C",
+ "doctype": "Print Format",
+ "html": "<div style='font-family: Arial, sans-serif; font-size: 12px;'>\n  <h2 style='text-align:center; margin-bottom:2px;'>PEMBERITAHUAN BARANG KENA CUKAI YANG SELESAI DIBUAT (CK-4C)</h2>\n  <p style='text-align:center; margin-top:0;'>NPPBKC: {{ doc.nppbkc or '-' }} | KPPBC: {{ doc.kppbc or '-' }} | Periode: {{ doc.bulan }}/{{ doc.tahun }}</p>\n  <table style='width:100%; border-collapse:collapse; margin-top:12px;' border='1' cellpadding='6'>\n    <thead><tr style='background:#f1f5f9;'><th>No</th><th>Merek Sigaret</th><th>Jenis</th><th>Gol</th><th>Total Batang</th><th>Total Bungkus</th><th>Tarif/Btg</th><th>Nilai Cukai (Rp)</th></tr></thead>\n    <tbody>\n      {% for row in doc.items %}\n      <tr><td>{{ row.idx }}</td><td>{{ row.merek_sigaret }}</td><td>{{ row.jenis_sigaret }}</td><td>{{ row.golongan }}</td><td align='right'>{{ '{:,.0f}'.format(row.total_batang or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(row.total_bungkus or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(row.tarif_per_batang or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(row.nilai_cukai or 0) }}</td></tr>\n      {% endfor %}\n    </tbody>\n    <tfoot><tr style='font-weight:bold;'><td colspan='4' align='right'>TOTAL</td><td align='right'>{{ '{:,.0f}'.format(doc.total_batang or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(doc.total_bungkus or 0) }}</td><td></td><td align='right'>{{ '{:,.2f}'.format(doc.total_nilai_cukai or 0) }}</td></tr></tfoot>\n  </table>\n  <div style='margin-top:40px; text-align:right;'>Tanggal Lapor: {{ doc.tanggal_lapor }}<br><br><br>(__________________)<br>Penanggung Jawab Cukai</div>\n</div>",
+ "is_standard": "Yes",
+ "module": "Sigaret Cukai",
+ "name": "Format Cetak CK4C",
+ "print_format_type": "Jinja"
+}

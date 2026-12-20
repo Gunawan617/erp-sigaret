@@ -1,0 +1,51 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Maintenance",
+ "name": "Work Order Perawatan",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "mesin",
+  "jenis_perawatan",
+  "tanggal_jadwal",
+  "tanggal_selesai",
+  "column_break_1",
+  "teknisi",
+  "status_wo",
+  "biaya_jasa",
+  "total_biaya_sparepart",
+  "total_biaya",
+  "section_sp",
+  "spareparts",
+  "tindakan",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "WOP-.YYYY.-.####", "default": "WOP-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "mesin", "fieldtype": "Link", "label": "Mesin Produksi", "options": "Mesin Produksi", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "jenis_perawatan", "fieldtype": "Select", "label": "Jenis", "options": "Preventif\nKorektif / Perbaikan\nOverhaul", "default": "Preventif", "in_list_view": 1},
+  {"fieldname": "tanggal_jadwal", "fieldtype": "Date", "label": "Tanggal Jadwal", "default": "Today", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tanggal_selesai", "fieldtype": "Date", "label": "Tanggal Selesai"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "teknisi", "fieldtype": "Link", "label": "Teknisi", "options": "Employee"},
+  {"fieldname": "status_wo", "fieldtype": "Select", "label": "Status", "options": "Terjadwal\nDikerjakan\nSelesai", "default": "Terjadwal", "in_list_view": 1},
+  {"fieldname": "biaya_jasa", "fieldtype": "Currency", "label": "Biaya Jasa / Luar", "default": "0"},
+  {"fieldname": "total_biaya_sparepart", "fieldtype": "Currency", "label": "Total Sparepart", "read_only": 1},
+  {"fieldname": "total_biaya", "fieldtype": "Currency", "label": "Total Biaya Perawatan", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "section_sp", "fieldtype": "Section Break", "label": "Pemakaian Sparepart"},
+  {"fieldname": "spareparts", "fieldtype": "Table", "label": "Spareparts", "options": "Sparepart Perawatan Item"},
+  {"fieldname": "tindakan", "fieldtype": "Small Text", "label": "Uraian Pekerjaan"},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Work Order Perawatan", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Teknisi", "read": 1, "write": 1, "create": 1, "submit": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

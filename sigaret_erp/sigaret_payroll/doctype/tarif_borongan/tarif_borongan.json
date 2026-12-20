@@ -1,0 +1,37 @@
+{
+ "autoname": "format:TB-{jenis_pekerjaan}-{merek_sigaret}-{satuan_hitung}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Sigaret Payroll",
+ "name": "Tarif Borongan",
+ "owner": "Administrator",
+ "field_order": [
+  "jenis_pekerjaan",
+  "merek_sigaret",
+  "satuan_hitung",
+  "column_break_1",
+  "tarif_per_satuan",
+  "potongan_reject_per_satuan",
+  "berlaku_mulai",
+  "aktif"
+ ],
+ "fields": [
+  {"fieldname": "jenis_pekerjaan", "fieldtype": "Select", "label": "Jenis Pekerjaan", "options": "Linting\nGunting\nPacking\nSortir\nIkat Slop/Bal", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "merek_sigaret", "fieldtype": "Link", "label": "Merek Sigaret", "options": "Master Merek Sigaret", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "satuan_hitung", "fieldtype": "Select", "label": "Satuan Hitung", "options": "Batang\nRibu Batang\nBungkus\nSlop\nBal", "default": "Ribu Batang", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "tarif_per_satuan", "fieldtype": "Currency", "label": "Tarif / Satuan (Rp)", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "potongan_reject_per_satuan", "fieldtype": "Currency", "label": "Potongan Reject / Satuan", "default": "0"},
+  {"fieldname": "berlaku_mulai", "fieldtype": "Date", "label": "Berlaku Mulai", "default": "Today"},
+  {"fieldname": "aktif", "fieldtype": "Check", "label": "Aktif", "default": "1"}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Payroll", "read": 1, "write": 1, "create": 1},
+  {"role": "Sigaret Produksi", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

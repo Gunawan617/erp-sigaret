@@ -1,0 +1,17 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Regu Borongan Anggota",
+ "owner": "Administrator",
+ "field_order": ["employee", "nama_karyawan", "peran", "bobot_persen"],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Karyawan", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_karyawan", "fieldtype": "Data", "label": "Nama", "fetch_from": "employee.employee_name", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "peran", "fieldtype": "Select", "label": "Peran", "options": "Giling\nGunting\nPacking\nSortir\nIkat\nKoordinator", "default": "Giling", "in_list_view": 1},
+  {"fieldname": "bobot_persen", "fieldtype": "Percent", "label": "Bobot Pembagian (%)", "reqd": 1, "in_list_view": 1}
+ ],
+ "permissions": []
+}

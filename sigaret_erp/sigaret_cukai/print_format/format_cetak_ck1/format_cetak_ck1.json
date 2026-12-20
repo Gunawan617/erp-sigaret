@@ -1,0 +1,9 @@
+{
+ "doc_type": "Pemesanan Pita Cukai CK1",
+ "doctype": "Print Format",
+ "html": "<div style='font-family: Arial, sans-serif; font-size: 12px;'>\n  <h2 style='text-align:center; margin-bottom:2px;'>PERMOHONAN PEMESANAN PITA CUKAI (CK-1)</h2>\n  <p style='text-align:center; margin-top:0;'>No: {{ doc.no_ck1 or doc.name }} | Tanggal: {{ doc.tanggal_ck1 }} | KPPBC: {{ doc.kppbc or '-' }}</p>\n  <table style='width:100%; border-collapse:collapse; margin-top:12px;' border='1' cellpadding='6'>\n    <thead><tr style='background:#f1f5f9;'><th>No</th><th>Seri / Jenis Pita</th><th>Lembar</th><th>Keping</th><th>Setara Batang</th><th>Nilai Cukai (Rp)</th><th>PPN HT (Rp)</th></tr></thead>\n    <tbody>\n      {% for row in doc.items %}\n      <tr><td>{{ row.idx }}</td><td>{{ row.stok_pita_cukai }}</td><td align='right'>{{ row.qty_lembar }}</td><td align='right'>{{ row.qty_keping }}</td><td align='right'>{{ row.qty_batang }}</td><td align='right'>{{ '{:,.2f}'.format(row.nilai_cukai or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(row.nilai_ppn_ht or 0) }}</td></tr>\n      {% endfor %}\n    </tbody>\n    <tfoot><tr style='font-weight:bold;'><td colspan='3' align='right'>TOTAL</td><td align='right'>{{ doc.total_keping }}</td><td></td><td align='right'>{{ '{:,.2f}'.format(doc.total_nilai_cukai or 0) }}</td><td align='right'>{{ '{:,.2f}'.format(doc.total_ppn_ht or 0) }}</td></tr></tfoot>\n  </table>\n  <p style='margin-top:12px;'><b>Total Kewajiban (Cukai + PPN HT):</b> Rp {{ '{:,.2f}'.format(doc.total_bayar or 0) }} | <b>Billing DJBC:</b> {{ doc.no_billing_djbc or '-' }}</p>\n  <div style='margin-top:40px; display:flex; justify-content:space-between;'><div>Mengetahui,<br><br><br>(__________________)<br>Pimpinan Pabrik</div><div>Pengaju,<br><br><br>(__________________)<br>Bagian Cukai</div></div>\n</div>",
+ "is_standard": "Yes",
+ "module": "Sigaret Cukai",
+ "name": "Format Cetak CK1",
+ "print_format_type": "Jinja"
+}

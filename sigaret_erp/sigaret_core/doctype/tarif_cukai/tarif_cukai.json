@@ -1,0 +1,41 @@
+{
+ "autoname": "format:TC-{tahun_anggaran}-{jenis_sigaret}-{golongan}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Sigaret Core",
+ "name": "Tarif Cukai",
+ "owner": "Administrator",
+ "field_order": [
+  "tahun_anggaran",
+  "jenis_sigaret",
+  "golongan",
+  "column_break_1",
+  "tarif_per_batang",
+  "ppn_ht_persen",
+  "hje_minimum_per_batang",
+  "berlaku_mulai",
+  "aktif",
+  "dasar_hukum"
+ ],
+ "fields": [
+  {"fieldname": "tahun_anggaran", "fieldtype": "Int", "label": "Tahun Anggaran", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "jenis_sigaret", "fieldtype": "Select", "label": "Jenis Sigaret", "options": "SKT\nSKM\nSPM\nSKTF", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "golongan", "fieldtype": "Select", "label": "Golongan", "options": "I\nII\nIII\nIIIA\nIIIB", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "tarif_per_batang", "fieldtype": "Currency", "label": "Tarif Cukai / Batang", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "ppn_ht_persen", "fieldtype": "Percent", "label": "PPN HT (%)", "default": "9.9"},
+  {"fieldname": "hje_minimum_per_batang", "fieldtype": "Currency", "label": "HJE Minimum / Batang"},
+  {"fieldname": "berlaku_mulai", "fieldtype": "Date", "label": "Berlaku Mulai", "reqd": 1},
+  {"fieldname": "aktif", "fieldtype": "Check", "label": "Aktif", "default": "1"},
+  {"fieldname": "dasar_hukum", "fieldtype": "Data", "label": "Dasar Hukum (PMK)", "description": "Contoh: PMK 191/PMK.010/2022"}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Cukai", "read": 1, "write": 1, "create": 1},
+  {"role": "Sigaret Produksi", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

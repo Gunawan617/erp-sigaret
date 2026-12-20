@@ -1,0 +1,49 @@
+# Template Docker Compose untuk menjalankan ERPNext v15 + custom app sigaret_erp di server Linux
+# Pastikan folder ini berada di host Linux dengan Docker & Docker Compose v2 terpasang.
+
+services:
+  db:
+    image: mariadb:10.6
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-admin123}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -h localhost --password=${DB_ROOT_PASSWORD:-admin123}
+      interval: 5s
+      retries: 10
+
+  redis-cache:
+    image: redis:7-alpine
+
+  redis-queue:
+    image: redis:7-alpine
+
+  erpnext:
+    image: frappe/erpnext:v15
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+    environment:
+      SITE_NAME: ${SITE_NAME:-sigaret.local}
+      DB_HOST: db
+      DB_PORT: 3306
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-queue:6379
+    ports:
+      - "${HTTP_PORT:-8080}:8000"
+    volumes:
+      - sites-data:/home/frappe/frappe-bench/sites
+      - ..:/home/frappe/frappe-bench/apps/sigaret_erp
+
+volumes:
+  db-data:
+  sites-data:

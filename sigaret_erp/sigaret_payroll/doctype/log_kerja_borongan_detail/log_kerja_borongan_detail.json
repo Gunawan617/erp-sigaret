@@ -1,0 +1,30 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Log Kerja Borongan Detail",
+ "owner": "Administrator",
+ "field_order": [
+  "employee",
+  "nama_karyawan",
+  "hasil_qty",
+  "reject_qty",
+  "qty_dibayar",
+  "upah_kotor",
+  "potongan_reject",
+  "upah_bersih"
+ ],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Karyawan", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_karyawan", "fieldtype": "Data", "label": "Nama", "fetch_from": "employee.employee_name", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "hasil_qty", "fieldtype": "Float", "label": "Hasil Qty", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "reject_qty", "fieldtype": "Float", "label": "Reject Qty", "default": "0"},
+  {"fieldname": "qty_dibayar", "fieldtype": "Float", "label": "Qty Dibayar", "read_only": 1},
+  {"fieldname": "upah_kotor", "fieldtype": "Currency", "label": "Upah Kotor", "read_only": 1},
+  {"fieldname": "potongan_reject", "fieldtype": "Currency", "label": "Pot. Reject", "read_only": 1},
+  {"fieldname": "upah_bersih", "fieldtype": "Currency", "label": "Upah Bersih", "read_only": 1, "in_list_view": 1}
+ ],
+ "permissions": []
+}

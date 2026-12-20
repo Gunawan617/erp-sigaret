@@ -1,0 +1,51 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Rekap Upah Borongan",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "dari_tanggal",
+  "sampai_tanggal",
+  "tanggal_bayar",
+  "column_break_1",
+  "komponen_gaji",
+  "status_pembayaran",
+  "section_items",
+  "details",
+  "section_total",
+  "total_karyawan",
+  "column_break_tot",
+  "total_payroll",
+  "catatan",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "RUB-.YYYY.-.####", "default": "RUB-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "dari_tanggal", "fieldtype": "Date", "label": "Dari Tanggal", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "sampai_tanggal", "fieldtype": "Date", "label": "Sampai Tanggal", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tanggal_bayar", "fieldtype": "Date", "label": "Tanggal Pembayaran", "default": "Today"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "komponen_gaji", "fieldtype": "Link", "label": "Salary Component (HRMS)", "options": "Salary Component"},
+  {"fieldname": "status_pembayaran", "fieldtype": "Select", "label": "Status Pembayaran", "options": "Draft\nSiap Bayar\nDibayar", "default": "Draft", "in_list_view": 1},
+  {"fieldname": "section_items", "fieldtype": "Section Break", "label": "Rincian Upah per Karyawan"},
+  {"fieldname": "details", "fieldtype": "Table", "label": "Details", "options": "Rekap Upah Borongan Detail", "reqd": 1},
+  {"fieldname": "section_total", "fieldtype": "Section Break"},
+  {"fieldname": "total_karyawan", "fieldtype": "Int", "label": "Jumlah Karyawan", "read_only": 1},
+  {"fieldname": "column_break_tot", "fieldtype": "Column Break"},
+  {"fieldname": "total_payroll", "fieldtype": "Currency", "label": "Total Payroll Borongan (Rp)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "catatan", "fieldtype": "Small Text", "label": "Catatan"},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Rekap Upah Borongan", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Payroll", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,16 @@
+{
+ "add_total_row": 1,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Sigaret Distribusi",
+ "name": "Laporan Rekap Sales Canvas",
+ "ref_doctype": "Nota Penjualan Canvas",
+ "report_name": "Laporan Rekap Sales Canvas",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Sigaret Admin"},
+  {"role": "Sigaret Sales"},
+  {"role": "Direktur Pabrik"}
+ ]
+}

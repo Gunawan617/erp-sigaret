@@ -1,0 +1,26 @@
+{
+ "autoname": "field:kode_regu",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Sigaret Payroll",
+ "name": "Regu Borongan",
+ "owner": "Administrator",
+ "field_order": ["kode_regu", "nama_regu", "mandor", "aktif", "section_anggota", "anggota"],
+ "fields": [
+  {"fieldname": "kode_regu", "fieldtype": "Data", "label": "Kode Regu", "reqd": 1, "unique": 1, "in_list_view": 1},
+  {"fieldname": "nama_regu", "fieldtype": "Data", "label": "Nama Regu", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "mandor", "fieldtype": "Link", "label": "Mandor", "options": "Employee", "in_list_view": 1},
+  {"fieldname": "aktif", "fieldtype": "Check", "label": "Aktif", "default": "1"},
+  {"fieldname": "section_anggota", "fieldtype": "Section Break", "label": "Anggota & Bobot Pembagian Upah"},
+  {"fieldname": "anggota", "fieldtype": "Table", "label": "Anggota", "options": "Regu Borongan Anggota", "reqd": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Payroll", "read": 1, "write": 1, "create": 1},
+  {"role": "Sigaret Produksi", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

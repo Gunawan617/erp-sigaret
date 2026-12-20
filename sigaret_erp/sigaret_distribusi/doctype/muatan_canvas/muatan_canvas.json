@@ -1,0 +1,50 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Distribusi",
+ "name": "Muatan Canvas",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "tanggal",
+  "salesman",
+  "wilayah",
+  "column_break_1",
+  "no_polisi",
+  "gudang_asal",
+  "gudang_mobil",
+  "status_perjalanan",
+  "section_items",
+  "items",
+  "total_slop_muat",
+  "total_slop_sisa",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "MCV-.YYYY.-.####", "default": "MCV-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "tanggal", "fieldtype": "Date", "label": "Tanggal Berangkat", "default": "Today", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "salesman", "fieldtype": "Link", "label": "Salesman / Kanvaser", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "wilayah", "fieldtype": "Data", "label": "Area / Rute Distribusi"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "no_polisi", "fieldtype": "Data", "label": "No. Polisi Armada"},
+  {"fieldname": "gudang_asal", "fieldtype": "Link", "label": "Gudang Asal", "options": "Warehouse"},
+  {"fieldname": "gudang_mobil", "fieldtype": "Link", "label": "Gudang Mobil Canvas", "options": "Warehouse"},
+  {"fieldname": "status_perjalanan", "fieldtype": "Select", "label": "Status", "options": "Berjalan\nRekonsiliasi\nSelesai", "default": "Berjalan", "in_list_view": 1},
+  {"fieldname": "section_items", "fieldtype": "Section Break", "label": "Daftar Muatan"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Muatan Canvas Item", "reqd": 1},
+  {"fieldname": "total_slop_muat", "fieldtype": "Float", "label": "Total Muat (Slop)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "total_slop_sisa", "fieldtype": "Float", "label": "Total Sisa (Slop)", "read_only": 1},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Muatan Canvas", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Sales", "read": 1, "write": 1, "create": 1, "submit": 1},
+  {"role": "Sigaret Gudang", "read": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

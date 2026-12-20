@@ -1,0 +1,16 @@
+{
+ "add_total_row": 1,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Sigaret Cukai",
+ "name": "Laporan Penundaan Cukai",
+ "ref_doctype": "Penundaan Cukai",
+ "report_name": "Laporan Penundaan Cukai",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Sigaret Admin"},
+  {"role": "Sigaret Cukai"},
+  {"role": "Direktur Pabrik"}
+ ]
+}

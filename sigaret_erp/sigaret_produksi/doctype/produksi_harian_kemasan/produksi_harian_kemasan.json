@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Produksi",
+ "name": "Produksi Harian Kemasan",
+ "owner": "Administrator",
+ "field_order": ["item_code", "nama_item", "qty_dipakai", "uom", "gudang_asal"],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "label": "Item Kemasan / Penolong", "options": "Item", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_item", "fieldtype": "Data", "label": "Nama Item", "fetch_from": "item_code.item_name", "read_only": 1},
+  {"fieldname": "qty_dipakai", "fieldtype": "Float", "label": "Qty Dipakai", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "uom", "fieldtype": "Link", "label": "Satuan", "options": "UOM", "in_list_view": 1},
+  {"fieldname": "gudang_asal", "fieldtype": "Link", "label": "Gudang Asal", "options": "Warehouse"}
+ ],
+ "permissions": []
+}

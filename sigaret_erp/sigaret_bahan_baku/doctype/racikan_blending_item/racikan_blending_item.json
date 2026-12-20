@@ -1,0 +1,24 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Bahan Baku",
+ "name": "Racikan Blending Item",
+ "owner": "Administrator",
+ "field_order": [
+  "item_code",
+  "jenis_bahan",
+  "kode_batch",
+  "berat_kg",
+  "gudang_asal"
+ ],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Link", "label": "Item Bahan Baku", "options": "Item", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "jenis_bahan", "fieldtype": "Select", "label": "Jenis Bahan", "options": "Tembakau\nCengkeh\nSaos & Perasa\nBahan Penolong", "default": "Tembakau", "in_list_view": 1},
+  {"fieldname": "kode_batch", "fieldtype": "Data", "label": "Batch Asal"},
+  {"fieldname": "berat_kg", "fieldtype": "Float", "label": "Berat Dipakai (Kg)", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "gudang_asal", "fieldtype": "Link", "label": "Gudang Asal", "options": "Warehouse"}
+ ],
+ "permissions": []
+}

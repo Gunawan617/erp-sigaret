@@ -1,0 +1,16 @@
+{
+ "add_total_row": 1,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Sigaret Maintenance",
+ "name": "Laporan Downtime Mesin",
+ "ref_doctype": "Log Downtime Mesin",
+ "report_name": "Laporan Downtime Mesin",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Sigaret Admin"},
+  {"role": "Sigaret Teknisi"},
+  {"role": "Sigaret Produksi"}
+ ]
+}

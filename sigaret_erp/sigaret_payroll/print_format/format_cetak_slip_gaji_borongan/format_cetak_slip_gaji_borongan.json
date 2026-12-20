@@ -1,0 +1,9 @@
+{
+ "doc_type": "Rekap Upah Borongan",
+ "doctype": "Print Format",
+ "html": "<div style='font-family: Arial, sans-serif; font-size: 12px;'>\n  <h2 style='text-align:center; margin-bottom:2px;'>REKAP &amp; SLIP UPAH BORONGAN</h2>\n  <p style='text-align:center; margin-top:0;'>Periode: {{ doc.dari_tanggal }} s/d {{ doc.sampai_tanggal }} | Tanggal Bayar: {{ doc.tanggal_bayar or '-' }}</p>\n  <table style='width:100%; border-collapse:collapse; margin-top:12px;' border='1' cellpadding='5'>\n    <thead><tr style='background:#f1f5f9;'><th>No</th><th>NIK</th><th>Nama Karyawan</th><th>Total Qty</th><th>Reject</th><th>Upah Borongan</th><th>Premi</th><th>Tunjangan</th><th>Potongan</th><th>Total Diterima</th></tr></thead>\n    <tbody>\n      {% for row in doc.details %}\n      <tr><td>{{ row.idx }}</td><td>{{ row.employee }}</td><td>{{ row.nama_karyawan }}</td><td align='right'>{{ row.total_qty }}</td><td align='right'>{{ row.total_reject }}</td><td align='right'>{{ '{:,.0f}'.format(row.upah_borongan or 0) }}</td><td align='right'>{{ '{:,.0f}'.format(row.premi_hadir or 0) }}</td><td align='right'>{{ '{:,.0f}'.format(row.tunjangan_lain or 0) }}</td><td align='right'>{{ '{:,.0f}'.format(row.potongan_lain or 0) }}</td><td align='right'><b>{{ '{:,.0f}'.format(row.total_diterima or 0) }}</b></td></tr>\n      {% endfor %}\n    </tbody>\n    <tfoot><tr style='font-weight:bold;'><td colspan='9' align='right'>TOTAL PAYROLL</td><td align='right'>Rp {{ '{:,.0f}'.format(doc.total_payroll or 0) }}</td></tr></tfoot>\n  </table>\n</div>",
+ "is_standard": "Yes",
+ "module": "Sigaret Payroll",
+ "name": "Format Cetak Slip Gaji Borongan",
+ "print_format_type": "Jinja"
+}

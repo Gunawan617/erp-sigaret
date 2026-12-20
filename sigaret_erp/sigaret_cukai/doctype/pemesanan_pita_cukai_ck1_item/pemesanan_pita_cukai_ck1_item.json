@@ -1,0 +1,28 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Cukai",
+ "name": "Pemesanan Pita Cukai CK1 Item",
+ "owner": "Administrator",
+ "field_order": [
+  "stok_pita_cukai",
+  "qty_lembar",
+  "qty_keping",
+  "qty_batang",
+  "tarif_per_batang",
+  "nilai_cukai",
+  "nilai_ppn_ht"
+ ],
+ "fields": [
+  {"fieldname": "stok_pita_cukai", "fieldtype": "Link", "label": "Jenis / Seri Pita", "options": "Stok Pita Cukai", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_lembar", "fieldtype": "Float", "label": "Qty Lembar", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "qty_keping", "fieldtype": "Float", "label": "Qty Keping", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_batang", "fieldtype": "Float", "label": "Setara Batang", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "tarif_per_batang", "fieldtype": "Currency", "label": "Tarif / Batang", "read_only": 1},
+  {"fieldname": "nilai_cukai", "fieldtype": "Currency", "label": "Nilai Cukai", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "nilai_ppn_ht", "fieldtype": "Currency", "label": "PPN HT", "read_only": 1}
+ ],
+ "permissions": []
+}

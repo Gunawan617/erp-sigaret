@@ -1,0 +1,53 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Distribusi",
+ "name": "Nota Penjualan Canvas",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "tanggal",
+  "muatan_canvas",
+  "salesman",
+  "column_break_1",
+  "customer",
+  "metode_bayar",
+  "tanggal_jatuh_tempo",
+  "status_bayar",
+  "section_items",
+  "items",
+  "section_tot",
+  "total_tagihan",
+  "jumlah_dibayar",
+  "sisa_piutang",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "NCV-.YYYY.-.####", "default": "NCV-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "tanggal", "fieldtype": "Date", "label": "Tanggal Nota", "default": "Today", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "muatan_canvas", "fieldtype": "Link", "label": "Muatan Canvas", "options": "Muatan Canvas"},
+  {"fieldname": "salesman", "fieldtype": "Link", "label": "Salesman", "options": "Employee", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "customer", "fieldtype": "Link", "label": "Toko / Agen", "options": "Customer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "metode_bayar", "fieldtype": "Select", "label": "Metode Bayar", "options": "Tunai\nTransfer\nKredit / Tempo\nKonsinyasi", "default": "Tunai"},
+  {"fieldname": "tanggal_jatuh_tempo", "fieldtype": "Date", "label": "Jatuh Tempo Piutang"},
+  {"fieldname": "status_bayar", "fieldtype": "Select", "label": "Status Bayar", "options": "Lunas\nSebagian\nBelum Lunas", "default": "Lunas", "in_list_view": 1},
+  {"fieldname": "section_items", "fieldtype": "Section Break", "label": "Rincian Penjualan"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Nota Penjualan Canvas Item", "reqd": 1},
+  {"fieldname": "section_tot", "fieldtype": "Section Break"},
+  {"fieldname": "total_tagihan", "fieldtype": "Currency", "label": "Total Tagihan (Rp)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "jumlah_dibayar", "fieldtype": "Currency", "label": "Dibayar (Rp)", "default": "0"},
+  {"fieldname": "sisa_piutang", "fieldtype": "Currency", "label": "Sisa Piutang (Rp)", "read_only": 1},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Nota Penjualan Canvas", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Sales", "read": 1, "write": 1, "create": 1, "submit": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Cukai",
+ "name": "Dokumen Cukai CK5 Item",
+ "owner": "Administrator",
+ "field_order": ["merek_sigaret", "qty_batang", "qty_bungkus", "qty_bal", "nilai_cukai"],
+ "fields": [
+  {"fieldname": "merek_sigaret", "fieldtype": "Link", "label": "Merek Sigaret", "options": "Master Merek Sigaret", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_batang", "fieldtype": "Float", "label": "Qty Batang", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_bungkus", "fieldtype": "Float", "label": "Setara Bungkus", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "qty_bal", "fieldtype": "Float", "label": "Setara Bal", "read_only": 1},
+  {"fieldname": "nilai_cukai", "fieldtype": "Currency", "label": "Nilai Cukai (Rp)", "read_only": 1, "in_list_view": 1}
+ ],
+ "permissions": []
+}

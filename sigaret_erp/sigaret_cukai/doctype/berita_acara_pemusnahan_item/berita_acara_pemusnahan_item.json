@@ -1,0 +1,20 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Cukai",
+ "name": "Berita Acara Pemusnahan Item",
+ "owner": "Administrator",
+ "field_order": ["jenis_objek", "merek_sigaret", "stok_pita_cukai", "qty", "satuan", "nilai_estimasi", "alasan"],
+ "fields": [
+  {"fieldname": "jenis_objek", "fieldtype": "Select", "label": "Objek", "options": "Pita Cukai Rusak\nRokok Reject / BKC\nKemasan Rusak", "default": "Pita Cukai Rusak", "in_list_view": 1},
+  {"fieldname": "merek_sigaret", "fieldtype": "Link", "label": "Merek Sigaret", "options": "Master Merek Sigaret", "in_list_view": 1},
+  {"fieldname": "stok_pita_cukai", "fieldtype": "Link", "label": "Stok Pita Cukai", "options": "Stok Pita Cukai"},
+  {"fieldname": "qty", "fieldtype": "Float", "label": "Qty", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "satuan", "fieldtype": "Select", "label": "Satuan", "options": "Keping\nBatang\nBungkus\nKg", "default": "Keping", "in_list_view": 1},
+  {"fieldname": "nilai_estimasi", "fieldtype": "Currency", "label": "Nilai Estimasi (Rp)"},
+  {"fieldname": "alasan", "fieldtype": "Data", "label": "Keterangan"}
+ ],
+ "permissions": []
+}

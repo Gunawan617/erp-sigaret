@@ -1,0 +1,50 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Cukai",
+ "name": "Mutasi Pita Cukai",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "tanggal",
+  "jenis_transaksi",
+  "stok_pita_cukai",
+  "merek_sigaret",
+  "column_break_1",
+  "referensi_dokumen",
+  "no_berita_acara",
+  "qty_lembar",
+  "qty_keping",
+  "qty_batang",
+  "nilai_cukai",
+  "keterangan",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "MPC-.YYYY.-.####", "default": "MPC-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "tanggal", "fieldtype": "Date", "label": "Tanggal", "default": "Today", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "jenis_transaksi", "fieldtype": "Select", "label": "Jenis Transaksi", "options": "Terima dari KPPBC\nDipakai Produksi\nRusak/Sobek\nRetur ke KPPBC\nPemusnahan\nSaldo Awal", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "stok_pita_cukai", "fieldtype": "Link", "label": "Stok Pita Cukai", "options": "Stok Pita Cukai", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "merek_sigaret", "fieldtype": "Link", "label": "Merek Sigaret", "options": "Master Merek Sigaret"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "referensi_dokumen", "fieldtype": "Data", "label": "Referensi Dokumen"},
+  {"fieldname": "no_berita_acara", "fieldtype": "Data", "label": "No. Berita Acara (Rusak/Musnah)"},
+  {"fieldname": "qty_lembar", "fieldtype": "Float", "label": "Qty Lembar", "read_only": 1},
+  {"fieldname": "qty_keping", "fieldtype": "Float", "label": "Qty Keping", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "qty_batang", "fieldtype": "Float", "label": "Setara Batang", "read_only": 1},
+  {"fieldname": "nilai_cukai", "fieldtype": "Currency", "label": "Nilai Cukai (Rp)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "keterangan", "fieldtype": "Small Text", "label": "Keterangan"},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Mutasi Pita Cukai", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Cukai", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Produksi", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

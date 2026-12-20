@@ -1,0 +1,39 @@
+{
+ "autoname": "format:KQ-{tahun_anggaran}-{jenis_sigaret}-{golongan}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Sigaret Cukai",
+ "name": "Kuota Produksi Golongan",
+ "owner": "Administrator",
+ "field_order": [
+  "tahun_anggaran",
+  "jenis_sigaret",
+  "golongan",
+  "aktif",
+  "column_break_1",
+  "batas_min_batang",
+  "batas_max_batang",
+  "ambang_peringatan_persen",
+  "keterangan"
+ ],
+ "fields": [
+  {"fieldname": "tahun_anggaran", "fieldtype": "Int", "label": "Tahun Anggaran", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "jenis_sigaret", "fieldtype": "Select", "label": "Jenis Sigaret", "options": "SKT\nSKM\nSPM\nSKTF", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "golongan", "fieldtype": "Select", "label": "Golongan", "options": "I\nII\nIII\nIIIA\nIIIB", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "aktif", "fieldtype": "Check", "label": "Aktif", "default": "1"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "batas_min_batang", "fieldtype": "Float", "label": "Batas Minimum (Batang/Tahun)", "default": "0"},
+  {"fieldname": "batas_max_batang", "fieldtype": "Float", "label": "Batas Maksimum (Batang/Tahun)", "default": "0", "in_list_view": 1},
+  {"fieldname": "ambang_peringatan_persen", "fieldtype": "Percent", "label": "Ambang Peringatan (%)", "default": "80"},
+  {"fieldname": "keterangan", "fieldtype": "Small Text", "label": "Keterangan"}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Cukai", "read": 1, "write": 1, "create": 1},
+  {"role": "Direktur Pabrik", "read": 1}
+ ],
+ "sort_field": "tahun_anggaran",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

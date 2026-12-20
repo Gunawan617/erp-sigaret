@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Log Kerja Regu Detail",
+ "owner": "Administrator",
+ "field_order": ["employee", "nama_karyawan", "peran", "bobot_persen", "bagian_upah"],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Karyawan", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_karyawan", "fieldtype": "Data", "label": "Nama", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "peran", "fieldtype": "Data", "label": "Peran", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "bobot_persen", "fieldtype": "Percent", "label": "Bobot (%)", "read_only": 1},
+  {"fieldname": "bagian_upah", "fieldtype": "Currency", "label": "Bagian Upah (Rp)", "read_only": 1, "in_list_view": 1}
+ ],
+ "permissions": []
+}

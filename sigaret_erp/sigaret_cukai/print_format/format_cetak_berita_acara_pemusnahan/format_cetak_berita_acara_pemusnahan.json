@@ -1,0 +1,9 @@
+{
+ "doc_type": "Berita Acara Pemusnahan",
+ "doctype": "Print Format",
+ "html": "<div style='font-family: Arial, sans-serif; font-size: 12px;'>\n  <h2 style='text-align:center; margin-bottom:2px;'>BERITA ACARA PEMUSNAHAN PITA CUKAI / BKC</h2>\n  <p style='text-align:center; margin-top:0;'>No: {{ doc.no_berita_acara or doc.name }} | Tanggal: {{ doc.tanggal_pemusnahan }} | Metode: {{ doc.metode_pemusnahan }}</p>\n  <p>Lokasi: {{ doc.lokasi_pemusnahan or '-' }}</p>\n  <table style='width:100%; border-collapse:collapse; margin-top:10px;' border='1' cellpadding='6'>\n    <thead><tr style='background:#f1f5f9;'><th>No</th><th>Objek</th><th>Merek / Seri Pita</th><th>Qty</th><th>Satuan</th><th>Nilai Estimasi (Rp)</th><th>Keterangan</th></tr></thead>\n    <tbody>\n      {% for row in doc.items %}\n      <tr><td>{{ row.idx }}</td><td>{{ row.jenis_objek }}</td><td>{{ row.merek_sigaret or row.stok_pita_cukai or '-' }}</td><td align='right'>{{ row.qty }}</td><td>{{ row.satuan }}</td><td align='right'>{{ '{:,.2f}'.format(row.nilai_estimasi or 0) }}</td><td>{{ row.alasan or '' }}</td></tr>\n      {% endfor %}\n    </tbody>\n  </table>\n  <div style='margin-top:45px; display:flex; justify-content:space-between;'><div>Saksi Bea Cukai,<br><br><br>({{ doc.saksi_bea_cukai or '__________________' }})<br>NIP: {{ doc.nip_saksi_djbc or '-' }}</div><div>Saksi Perusahaan,<br><br><br>({{ doc.saksi_perusahaan or '__________________' }})</div></div>\n</div>",
+ "is_standard": "Yes",
+ "module": "Sigaret Cukai",
+ "name": "Format Cetak Berita Acara Pemusnahan",
+ "print_format_type": "Jinja"
+}

@@ -1,0 +1,39 @@
+{
+ "autoname": "field:kode_mesin",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Sigaret Maintenance",
+ "name": "Mesin Produksi",
+ "owner": "Administrator",
+ "field_order": [
+  "kode_mesin",
+  "nama_mesin",
+  "tipe_mesin",
+  "status_mesin",
+  "column_break_1",
+  "kapasitas_batang_per_menit",
+  "lokasi_lini",
+  "tanggal_servis_terakhir",
+  "jadwal_servis_berikutnya"
+ ],
+ "fields": [
+  {"fieldname": "kode_mesin", "fieldtype": "Data", "label": "Kode Mesin", "reqd": 1, "unique": 1, "in_list_view": 1},
+  {"fieldname": "nama_mesin", "fieldtype": "Data", "label": "Nama Mesin", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tipe_mesin", "fieldtype": "Select", "label": "Tipe Mesin", "options": "Maker (SKM)\nPacker (SKM)\nCutting / Rajang\nBlending / Saos\nDryer / Oven\nLainnya", "default": "Maker (SKM)", "in_list_view": 1},
+  {"fieldname": "status_mesin", "fieldtype": "Select", "label": "Status", "options": "Aktif\nMaintenance\nRusak\nNonaktif", "default": "Aktif", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "kapasitas_batang_per_menit", "fieldtype": "Float", "label": "Kapasitas Ideal (Batang/Menit)", "default": "0"},
+  {"fieldname": "lokasi_lini", "fieldtype": "Data", "label": "Lokasi / Lini"},
+  {"fieldname": "tanggal_servis_terakhir", "fieldtype": "Date", "label": "Servis Terakhir"},
+  {"fieldname": "jadwal_servis_berikutnya", "fieldtype": "Date", "label": "Jadwal Servis Berikutnya"}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "Sigaret Teknisi", "read": 1, "write": 1, "create": 1},
+  {"role": "Sigaret Produksi", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

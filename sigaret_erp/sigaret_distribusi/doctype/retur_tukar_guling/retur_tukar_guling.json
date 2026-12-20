@@ -1,0 +1,46 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Distribusi",
+ "name": "Retur Tukar Guling",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "tanggal",
+  "customer",
+  "salesman",
+  "column_break_1",
+  "jenis_retur",
+  "total_bungkus_retur",
+  "total_bungkus_ganti",
+  "section_items",
+  "items",
+  "catatan",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "RTG-.YYYY.-.####", "default": "RTG-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "tanggal", "fieldtype": "Date", "label": "Tanggal Retur", "default": "Today", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "customer", "fieldtype": "Link", "label": "Toko / Agen", "options": "Customer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "salesman", "fieldtype": "Link", "label": "Salesman", "options": "Employee"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "jenis_retur", "fieldtype": "Select", "label": "Jenis Retur", "options": "Tukar Guling\nPotong Nota / Piutang\nRetur Saja", "default": "Tukar Guling", "in_list_view": 1},
+  {"fieldname": "total_bungkus_retur", "fieldtype": "Float", "label": "Total Retur (Bungkus)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "total_bungkus_ganti", "fieldtype": "Float", "label": "Total Ganti (Bungkus)", "read_only": 1},
+  {"fieldname": "section_items", "fieldtype": "Section Break", "label": "Rincian Barang Retur"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Retur Tukar Guling Item", "reqd": 1},
+  {"fieldname": "catatan", "fieldtype": "Small Text", "label": "Catatan"},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Retur Tukar Guling", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Sales", "read": 1, "write": 1, "create": 1, "submit": 1},
+  {"role": "Sigaret Gudang", "read": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

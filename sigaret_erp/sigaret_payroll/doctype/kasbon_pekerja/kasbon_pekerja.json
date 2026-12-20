@@ -1,0 +1,45 @@
+{
+ "autoname": "naming_series:",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "Sigaret Payroll",
+ "name": "Kasbon Pekerja",
+ "owner": "Administrator",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "nama_karyawan",
+  "tanggal_pinjam",
+  "column_break_1",
+  "jumlah_kasbon",
+  "potongan_per_periode",
+  "jumlah_terbayar",
+  "sisa_kasbon",
+  "status_lunas",
+  "catatan",
+  "amended_from"
+ ],
+ "fields": [
+  {"fieldname": "naming_series", "fieldtype": "Select", "label": "Series", "options": "KSB-.YYYY.-.####", "default": "KSB-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Karyawan", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "nama_karyawan", "fieldtype": "Data", "label": "Nama", "fetch_from": "employee.employee_name", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "tanggal_pinjam", "fieldtype": "Date", "label": "Tanggal Kasbon", "default": "Today", "reqd": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "jumlah_kasbon", "fieldtype": "Currency", "label": "Jumlah Kasbon (Rp)", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "potongan_per_periode", "fieldtype": "Currency", "label": "Cicilan / Periode (Rp)", "default": "0"},
+  {"fieldname": "jumlah_terbayar", "fieldtype": "Currency", "label": "Sudah Terpotong (Rp)", "default": "0", "read_only": 1},
+  {"fieldname": "sisa_kasbon", "fieldtype": "Currency", "label": "Sisa Kasbon (Rp)", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "status_lunas", "fieldtype": "Select", "label": "Status", "options": "Belum Lunas\nSebagian\nLunas", "default": "Belum Lunas", "in_list_view": 1},
+  {"fieldname": "catatan", "fieldtype": "Small Text", "label": "Catatan"},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "options": "Kasbon Pekerja", "read_only": 1, "no_copy": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1, "delete": 1},
+  {"role": "Sigaret Admin", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1},
+  {"role": "Sigaret Payroll", "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,9 @@
+{
+ "doc_type": "Rekap Upah Borongan",
+ "doctype": "Print Format",
+ "html": "<div style='font-family: Arial, sans-serif; font-size: 11px;'>\n  {% for row in doc.details %}\n  <div style='border:1px dashed #334155; padding:10px 14px; margin-bottom:14px; page-break-inside:avoid;'>\n    <div style='display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:6px;'>\n      <b>SLIP GAJI BORONGAN — {{ row.nama_karyawan }} ({{ row.employee }})</b>\n      <span>Periode: {{ doc.dari_tanggal }} s/d {{ doc.sampai_tanggal }}</span>\n    </div>\n    <table style='width:100%; border-collapse:collapse;' cellpadding='3'>\n      <tr><td>Total Hasil Kerja</td><td align='right'>{{ row.total_qty or 0 }}</td><td style='padding-left:20px;'>Total Reject</td><td align='right'>{{ row.total_reject or 0 }}</td></tr>\n      <tr><td>Upah Borongan</td><td align='right'>Rp {{ '{:,.0f}'.format(row.upah_borongan or 0) }}</td><td style='padding-left:20px;'>Potongan Kasbon</td><td align='right'>- Rp {{ '{:,.0f}'.format(row.potongan_kasbon or 0) }}</td></tr>\n      <tr><td>Premi Hadir</td><td align='right'>Rp {{ '{:,.0f}'.format(row.premi_hadir or 0) }}</td><td style='padding-left:20px;'>Potongan Lain</td><td align='right'>- Rp {{ '{:,.0f}'.format(row.potongan_lain or 0) }}</td></tr>\n      <tr><td>Tunjangan Lain</td><td align='right'>Rp {{ '{:,.0f}'.format(row.tunjangan_lain or 0) }}</td><td style='padding-left:20px;'><b>TOTAL DITERIMA</b></td><td align='right'><b>Rp {{ '{:,.0f}'.format(row.total_diterima or 0) }}</b></td></tr>\n    </table>\n    <div style='margin-top:16px; display:flex; justify-content:space-between; font-size:10px;'>\n      <span>Tanggal Bayar: {{ doc.tanggal_bayar or '-' }}</span>\n      <span>Penerima: (__________________)</span>\n    </div>\n  </div>\n  {% endfor %}\n</div>",
+ "is_standard": "Yes",
+ "module": "Sigaret Payroll",
+ "name": "Format Cetak Slip Gaji Per Orang",
+ "print_format_type": "Jinja"
+}
